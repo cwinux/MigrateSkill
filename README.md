@@ -4,6 +4,8 @@ A general-purpose skill for fully rebuilding an existing software system from a 
 
 The **main skill project directory** in this repository is `migrate-skill/`.
 
+**License:** Apache-2.0
+
 In other words, this repository maintains a standalone skill project. The skill source is intentionally kept in the top-level `migrate-skill/` directory rather than being hidden under `.github/`, which makes versioning, review, and distribution much easier.
 
 This project is not about “translating a few code snippets.” It is for more serious, engineering-heavy work such as:
@@ -96,15 +98,19 @@ The recommended order is:
 
 If the source behavior is unclear, the target capability is missing, or a third-party dependency is not equivalent, mark the item as `blocked` or `missing` explicitly instead of guessing.
 
-### 5. Record every difference
+### 5. Temporary placeholders must leave a trail
+
+If a rebuilt feature cannot be implemented yet and a stub, fake empty implementation, placeholder return, or disabled path is temporarily required, it must carry a nearby `TODO` plus a short explanation of the blocker, the expected real behavior, and the condition that should trigger the real implementation later.
+
+### 6. Record every difference
 
 That includes missing capabilities, dependency substitutions, temporarily blocked modules, and explicitly unsupported features.
 
-### 6. Long-running work must always be recoverable
+### 7. Long-running work must always be recoverable
 
 At the end of every phase, refresh `migration-process` and `migration-execution-context`. Otherwise, an interruption can turn an engineering project into an archaeology dig.
 
-### 7. Validation must cover structure, behavior, and operational semantics
+### 8. Validation must cover structure, behavior, and operational semantics
 
 Compilation alone is not enough. You also need to validate interfaces, schemas, configuration behavior, golden cases, error behavior, output stability, and runtime boundaries.
 
@@ -148,6 +154,8 @@ Before large-scale implementation begins, establish:
 - progress log / decision log
 
 The first three are not optional project-management decoration. They are the infrastructure that makes interruption recovery possible.
+
+If temporary placeholders exist, they should also be discoverable through `TODO` markers and documented replacement triggers.
 
 ### Phase D: Implement layer by layer
 
@@ -228,6 +236,7 @@ You must not claim completion if any of the following is still true:
 - only structure was validated but behavior was not
 - only the target implementation validates itself without comparing against the source
 - the next step cannot be recovered from the written artifacts after an interruption
+- temporary stubs / fake empty implementations exist without a `TODO` and a clear explanation
 
 ## Expected outputs
 
@@ -240,12 +249,15 @@ When using this skill, the final deliverables should include at least:
 5. **Validation matrix**: which tests, diffs, and gates apply to each layer
 6. **Missing / blocked list**: cannot be omitted
 
+If temporary placeholders are present, the deliverables should also make them easy to rediscover by pointing to the `TODO` markers or equivalent tracking entries.
+
 ## Common pitfalls
 
 - writing the target implementation first and building tooling later
 - confusing “similar behavior” with “matching protocol”
 - silently rewriting defaults or optional / nullable semantics to fit target-language habits
 - using empty implementations or fake success paths when a capability is missing
+- leaving temporary placeholders behind without a `TODO`, explanation, or replacement trigger
 - failing to keep enough checkpoint materials to resume work safely
 
 ## Repository contents

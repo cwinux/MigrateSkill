@@ -9,6 +9,7 @@ This file defines the **checks, tests, diffs, and acceptance gates** for cross-l
 3. **The source language is the truth; the target must not validate only itself**
 4. **Blocked / missing is a valid outcome, but it must be documented**
 5. **Checkpoint recovery is as important as structural and behavioral validation**
+6. **Temporary placeholders are valid only when they are explicitly discoverable**
 
 ## 2. Validation levels
 
@@ -61,6 +62,15 @@ Used to validate whether the work can continue after interruption:
 - `migration-process` is appendable and can trace the latest rounds of work
 - `migration-execution-context` explains the current checkpoint, latest validation, and next step
 - recovery does not require re-inventorying most of the project context
+
+### 2.6 Placeholder traceability gates
+
+Used to validate whether temporary stubs or fake empty implementations remain safely discoverable:
+
+- every temporary placeholder has a nearby `TODO`
+- the `TODO` explains the blocker or missing prerequisite
+- the expected real behavior is documented somewhere discoverable
+- the replacement trigger or milestone is documented
 
 ## 3. Recommended checks
 
@@ -170,6 +180,12 @@ Recommended minimum bundles:
 - migration roadmap is not polluted by live status noise
 - the recovery entry point can identify current phase, blockers, and next step within five minutes
 
+### 4.5 Placeholder safety bundle
+
+- temporary stubs / fake empty implementations are discoverable through `TODO` markers
+- placeholder locations are reflected in process, execution context, or missing-item tracking
+- no placeholder is mistaken for finished behavior during review or acceptance
+
 ## 5. Acceptance criteria templates
 
 ### 5.1 Structural acceptance
@@ -198,6 +214,7 @@ Example pass conditions:
 - each package can build / test independently
 - the target directory structure is stable
 - `migration-roadmap`, `migration-process`, and `migration-execution-context` are present
+- every temporary stub / fake empty implementation has a `TODO` and a documented replacement trigger
 - key design decisions are traceable
 
 ## 6. When the work is still incomplete
@@ -211,6 +228,7 @@ Do not claim completion if any of the following is still true:
 5. only the target implementation validates itself without comparing against the source
 6. the next step cannot be recovered from the written artifacts after interruption
 7. any of roadmap / process / execution context is missing
+8. a temporary stub / fake empty implementation exists without a clear `TODO` and explanation
 
 ## 7. Final pre-delivery checklist
 
@@ -224,4 +242,5 @@ Before delivery, confirm at least the following:
 - [ ] build / lint / typecheck pass
 - [ ] unit / golden / fixture regression checks pass
 - [ ] migration roadmap / process / execution context can recover the checkpoint
+- [ ] all temporary placeholders are marked with `TODO` and documented replacement triggers
 - [ ] unfinished work is not being disguised as complete

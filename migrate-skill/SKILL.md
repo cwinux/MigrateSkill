@@ -67,13 +67,16 @@ If these inputs are still incomplete, list the gaps first and only then continue
 4. **Do not hide uncertainty behind fallback logic**  
    If the source is unclear, the target capability is missing, or a third-party library is not equivalent, mark it explicitly as blocked / missing instead of guessing.
 
-5. **Record every difference**  
+5. **Temporary placeholders must be discoverable and explicitly marked**  
+   If a rebuilt feature cannot be implemented yet and you must temporarily use a stub, fake empty implementation, placeholder return, or disabled branch, add a `TODO` at the implementation site and explain why the real implementation is blocked, what the expected behavior should be, and what condition would allow the placeholder to be replaced.
+
+6. **Record every difference**  
    That includes missing capabilities, replaced dependencies, temporarily blocked target modules, and explicitly unsupported features.
 
-6. **Long-running work must be checkpoint-recoverable**  
+7. **Long-running work must be checkpoint-recoverable**  
    Migrations may last for weeks or months and will be interrupted by shutdowns, session resets, and context loss. Maintain `migration-roadmap`, `migration-process`, and `migration-execution-context` by default so recovery does not depend on guesswork.
 
-7. **Validation must cover structure, behavior, and operational semantics**  
+8. **Validation must cover structure, behavior, and operational semantics**  
    Compilation alone is not enough. Validate interfaces, schemas, configuration behavior, golden cases, error behavior, and output stability as well.
 
 ## Standard procedure
@@ -161,8 +164,9 @@ Each layer follows the same pattern:
 2. Define the target landing directory.
 3. Define the target-language public contract.
 4. Implement in small steps.
-5. Validate in small steps.
-6. Update diffs, missing items, and progress.
+5. If a temporary stub / fake empty implementation is unavoidable, mark it with a `TODO` and explain the missing prerequisite, expected real behavior, and replacement trigger.
+6. Validate in small steps.
+7. Update diffs, missing items, and progress.
 
 ### Step 6: Validate each layer structurally and behaviorally
 
@@ -183,7 +187,15 @@ When the target language lacks an equivalent capability:
 - document dependency differences
 - document the impact scope
 - state whether the item is blocked or approved-missing
-- do not use empty implementations or fake success paths
+- do not use empty implementations or fake success paths without a `TODO` and an explicit explanation
+
+If a temporary placeholder is unavoidable, record at least the following:
+
+- the exact implementation location
+- a `TODO` marker near the placeholder code
+- the reason the real implementation is currently blocked
+- the expected real behavior once conditions are met
+- the condition, dependency, or milestone that should trigger the real implementation work
 
 ### Step 8: Form the final delivery surface
 
@@ -206,6 +218,8 @@ When using this skill, the final output should include at least:
 5. **Validation matrix**: which tests / diffs / gates apply to each layer
 6. **Missing / blocked list**: cannot be omitted
 
+If any temporary placeholders exist, the output should also make them discoverable by identifying where the `TODO` markers live and what still needs to happen before they can be replaced.
+
 If the current round does not finish the full goal, also state clearly:
 
 - which layer has been completed so far
@@ -220,8 +234,9 @@ If the current round does not finish the full goal, also state clearly:
 3. Public contract field names, types, defaults, and nullable / optional semantics must not be changed casually.
 4. Any new adapter, compatibility, or transitional fields require explicit approval; otherwise they are forbidden by default.
 5. Environment variables, configuration parsing order, and default chains must align or be explicitly documented as differences.
-6. Before pausing work at the end of any phase, refresh `migration-process` and `migration-execution-context` so recovery can resume directly after interruption.
-7. Tests must trace back to source-language baselines rather than only checking whether the target is internally self-consistent.
+6. Any temporary stub, fake empty implementation, placeholder return value, or disabled path must include a nearby `TODO` describing the blocker, expected behavior, and replacement trigger.
+7. Before pausing work at the end of any phase, refresh `migration-process` and `migration-execution-context` so recovery can resume directly after interruption.
+8. Tests must trace back to source-language baselines rather than only checking whether the target is internally self-consistent.
 
 ## Recommended delivery rhythm
 

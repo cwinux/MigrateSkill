@@ -12,6 +12,7 @@ Confirm the following before implementation starts:
 4. Which public surfaces must have zero drift?
 5. Which surfaces may remain temporarily blocked / missing as long as they are documented?
 6. Where will `roadmap`, `process`, and `execution context` live, and who maintains them?
+7. How will temporary placeholders (`TODO`-backed stubs / fake empty implementations) be tracked and revisited?
 
 If any of these are unclear, report the missing information first.
 
@@ -170,6 +171,17 @@ Important: `process` and `execution context` are not interchangeable.
 - `process` records history and answers “what happened?”
 - `execution context` records current state and answers “what should happen next?”
 
+### 5.1 Rule for temporary placeholders
+
+If a feature cannot be implemented yet and a temporary stub, fake empty implementation, placeholder return value, or disabled path is required, the placeholder must be:
+
+1. marked with a `TODO` at the implementation site
+2. explained in plain language
+3. linked to the current blocker or missing prerequisite
+4. connected to a future replacement trigger, such as a dependency, milestone, or infrastructure capability becoming available
+
+A temporary placeholder is acceptable only as a traceable, explicitly temporary decision. It must never look like a finished implementation.
+
 ## 6. General table templates
 
 ### 6.1 Parity surface matrix
@@ -183,9 +195,9 @@ Important: `process` and `execution context` are not interchangeable.
 
 ### 6.2 Missing item template
 
-| ID | Source capability | Target status | Reason | Impact | Decision |
-| --- | --- | --- | --- | --- | --- |
-| ... | ... | blocked / missing | ... | ... | ... |
+| ID | Source capability | Target status | Reason | Impact | Decision | TODO / replacement trigger |
+| --- | --- | --- | --- | --- | --- | --- |
+| ... | ... | blocked / missing | ... | ... | ... | ... |
 
 ### 6.3 Progress entry template
 
@@ -204,6 +216,17 @@ Important: `process` and `execution context` are not interchangeable.
 | Current blocker | ... |
 | Next step | ... |
 | Recovery order | ... |
+
+### 6.5 Temporary placeholder template
+
+| Field | Content |
+| --- | --- |
+| Code location | ... |
+| TODO marker text | ... |
+| Placeholder type | stub / fake empty implementation / placeholder return / disabled path |
+| Current blocker | ... |
+| Expected real behavior | ... |
+| Replacement trigger | ... |
 
 ## 7. Common mistakes
 
@@ -232,6 +255,7 @@ Consequences:
 Consequences:
 
 - the migration appears to “work” on the surface while already diverging from the rebuild goal
+- if no `TODO` is left behind, the team may never rediscover the missing real implementation
 
 ### Mistake 5: Missing checkpoint recovery materials
 
