@@ -2,11 +2,11 @@
 
 A general-purpose skill for fully rebuilding an existing software system from a source language into a target language while preserving public contracts, configuration semantics, runtime behavior, test baselines, and delivery boundaries as closely as possible.
 
-The **main skill project directory** in this repository is `migrate-skill/`.
+The core skill content in this repository lives under `migrate-skill/`.
 
 **License:** Apache-2.0
 
-In other words, this repository maintains a standalone skill project. The skill source is intentionally kept in the top-level `migrate-skill/` directory rather than being hidden under `.github/`, which makes versioning, review, and distribution much easier.
+This repository maintains a standalone skill project, with its main content kept in the top-level `migrate-skill/` directory for easier versioning, review, and distribution.
 
 This project is not about “translating a few code snippets.” It is for more serious, engineering-heavy work such as:
 
@@ -271,14 +271,14 @@ If temporary placeholders are present, the deliverables should also make them ea
 
 ## Directory layout
 
-To balance the fact that this is a standalone skill project with the need for a stable skill directory name, the repository uses this structure:
+The repository uses this structure:
 
 - `migrate-skill/SKILL.md`
 - `migrate-skill/references/*`
 
-This gives you:
+Key characteristics of this structure include:
 
-- a visible project directory instead of hiding the skill under `.github/`
+- a clearly separated skill directory
 - a stable directory name that matches the skill `name`
 - a lowercase, hyphenated skill name
 - relative paths for all reference documents
